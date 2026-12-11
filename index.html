@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economía UNA: estudio por materia</title>
+<meta name="claude:search" content="Sitio de estudio de la carrera de Economía organizado por materia y semestre de la malla curricular. Cada materia tiene temario por unidades con explicaciones, fórmulas clave, tarjetas de memoria, autoevaluación de opción múltiple y bibliografía. Incluye un repaso mezclado y seguimiento del progreso. Estilo azul marino con acento rojo, similar a un campus virtual o guía de estudio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1424);--ink:light-dark(#0f1b2e,#e8edf5);--mut:light-dark(#4c5a70,#a3b0c4);
+--navy:#13294b;--navy2:light-dark(#1d3a66,#1a3358);--acc:#e0312a;--soft:light-dark(#eef2f8,#132238);--line:light-dark(#d6deea,#26385a);--ok:light-dark(#18794e,#4cc38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+a{color:inherit}
+h1,h2,h3{font-family:"Sofia Sans Condensed",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:"Sofia Sans Condensed";font-weight:800;font-size:22px;text-decoration:none;margin-inline-end:auto}
+.brand b{color:var(--acc)}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;display:inline-block}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.12)}
+#q{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:0;width:220px;max-width:100%}
+.hero{background:var(--navy);color:#fff;padding:34px 0 40px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:center}
+.hero p{color:#c9d5e8;max-width:56ch}
+.big{font-family:"Sofia Sans Condensed";font-weight:800;font-size:44px;color:#fff;line-height:1}
+.stats{display:flex;gap:26px;margin-top:18px;flex-wrap:wrap}
+.stats span{display:block;font-size:14px;color:#c9d5e8}
+.malla{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sem{background:rgba(255,255,255,.06);border-radius:10px;padding:8px}
+.sem h4{margin:0 0 6px;font:700 13px "Instrument Sans";color:#9fb3d1}
+.chip{display:block;font-size:13px;line-height:1.25;padding:6px 7px;border-radius:6px;margin-bottom:5px;color:#8ea2c2;background:rgba(255,255,255,.04);text-decoration:none}
+a.chip{background:#fff;color:var(--navy);font-weight:600}
+a.chip:hover,a.chip:focus-visible{background:var(--acc);color:#fff}
+a.chip .bar{display:block;height:3px;background:#dfe6f1;border-radius:2px;margin-top:4px}
+a.chip .bar i{display:block;height:100%;background:var(--acc);border-radius:2px}
+.note{font-size:13px;color:var(--mut)}
+.hero .note{color:#9fb3d1}
+section{padding:36px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+.card{display:block;text-decoration:none;background:var(--soft);border-radius:12px;padding:16px;border:1px solid var(--line)}
+.card:hover,.card:focus-visible{border-color:var(--acc)}
+.card small{color:var(--mut);font-weight:600}
+.card p{margin:6px 0 10px;color:var(--mut);font-size:15px}
+.prog{height:6px;background:var(--line);border-radius:3px}.prog i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.mhead{background:var(--navy);color:#fff;padding:28px 0}
+.mhead p{color:#c9d5e8;max-width:70ch}
+.warn{background:light-dark(#fff3f2,#3a1614);border-inline-start:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:15px;margin-top:16px;color:var(--ink)}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:6px}
+.tabs button{font:600 16px "Instrument Sans";background:none;border:0;color:var(--mut);padding:12px 14px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent;flex:none}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details.u{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:var(--bg)}
+details.u summary{cursor:pointer;padding:14px 16px;font-weight:600;display:flex;gap:10px;align-items:center;list-style:none;min-height:44px}
+details.u summary::-webkit-details-marker{display:none}
+details.u summary .n{font-family:"Sofia Sans Condensed";font-weight:800;color:var(--acc);font-size:20px;flex:none}
+details.u summary .ck{margin-inline-start:auto;color:var(--ok);font-size:14px;flex:none}
+details.u .body{padding:0 16px 16px}
+details.u ul{margin:6px 0 12px;padding-inline-start:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tags span{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:13px}
+.btn{font:600 15px "Instrument Sans";border-radius:8px;border:1px solid var(--navy2);background:var(--navy);color:#fff;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.done{background:var(--ok);border-color:var(--ok)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.f code{font:600 17px/1.4 "Instrument Sans";background:var(--soft);padding:8px 10px;border-radius:6px;display:block}
+.flip{max-width:620px;margin:18px auto;text-align:center}
+.fc{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;border-radius:14px;background:var(--navy);color:#fff;cursor:pointer;border:0;width:100%;font:inherit}
+.fc .t{font-family:"Sofia Sans Condensed";font-weight:800;font-size:30px}
+.fc.back{background:var(--soft);color:var(--ink);border:2px solid var(--acc)}
+.fc.back .t{font:500 19px/1.5 "Instrument Sans"}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;align-items:center}
+.qz{max-width:760px}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:12px 14px;margin:8px 0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--navy2)}
+.opt.ok{border-color:var(--ok);background:light-dark(#e8f6ef,#10301f)}
+.opt.no{border-color:var(--acc);background:light-dark(#fdecea,#3a1614)}
+.exp{font-size:15px;color:var(--mut);margin-top:6px}
+.score{font-family:"Sofia Sans Condensed";font-weight:800;font-size:44px;color:var(--acc)}
+ol.bib li{margin:8px 0}
+footer{background:var(--navy);color:#c9d5e8;padding:26px 0;font-size:14px;margin-top:30px}
+footer a{color:#fff}
+.hl{background:light-dark(#ffe9a8,#5a4a10);border-radius:3px}
+@media(max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr)}.malla{grid-template-columns:repeat(2,minmax(0,1fr))}.f{grid-template-columns:minmax(0,1fr)}#q{width:100%}}
+@media(min-width:901px){.malla{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#inicio">Economía <b>UNA</b> · Estudio</a>
+<nav><a href="#inicio">Malla</a><a href="#materias">Materias</a><a href="#repaso">Repaso mezclado</a></nav>
+<input id="q" type="search" placeholder="Buscar un tema…" aria-label="Buscar un tema">
+</div></header>
+<main id="app"><p class="wrap" style="padding:40px 18px">Cargando materias…</p></main>
+<footer><div class="wrap">
+<p>Material de estudio independiente basado en la malla de Economía (plan 2012) de la FCE-UNA. Los temarios son una reconstrucción a partir de programas estándar de universidades latinoamericanas y manuales de referencia: <strong>no son los programas oficiales de cátedra</strong>. Contrastá siempre con el programa de tu profesor.</p>
+<p>Datos de Paraguay: BCP (Cuentas Nacionales 2025, IPoM), INE (EPHC 2º trimestre 2026) y MEF, consultados en diciembre de 2026.</p>
+</div></footer>
+<script src="data/m1.js"></script>
+<script src="data/m2.js"></script>
+<script src="data/m3.js"></script>
+<script src="data/m4.js"></script>
+<script>
+{
+const MALLA=[
+["Matemática I","Teoría Económica","Contabilidad","Matemática II","Comunicación Oral y Escrita"],
+["Metodología de las Ciencias Sociales","Derecho y Economía","Sociología y Ética","Matemática III","Inglés I"],
+["Teoría de la Administración","Microeconomía I","Macroeconomía I","Estadística I","Matemática para Economistas I","Inglés II"],
+["Geografía Económica","Contabilidad de Gestión o Mercadotecnia","Microeconomía II","Estadística II","Matemática para Economistas II"],
+["Teorías de las Ciencias Políticas","Historia del Pensamiento Económico","Demografía","Econometría I","Macroeconomía II","Economía del Paraguay"],
+["Economía Urbana y Regional o Mercado de Capitales","Econometría II","Economía Monetaria","Desarrollo Económico","Finanzas Públicas I","Matemática Financiera"],
+["Economía Ambiental y de los RR.NN.","Política Económica I","Economía Internacional","Finanzas I","Finanzas Públicas II","Economía Bancaria y Crediticia"],
+["Seminario de Investigación","Emprendedorismo I","Organización Industrial","Política Económica II","Cuentas Sociales","Finanzas II"],
+["Emprendedorismo II","Formulación y Evaluación de Proyectos","Planificación Económica y Social","Teoría del Crecimiento Económico","Economía Agropecuaria","Economía Laboral"],
+["Trabajo de Monografía"]];
+const ORD=["1º","2º","3º","4º","5º","6º","7º","8º","9º","10º"];
+const byName={};M.forEach(m=>byName[m.nombre]=m);
+const app=document.getElementById('app');
+const KEY='eco-una-v1';
+let S={done:{},best:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=m=>Math.round(100*((S.done[m.id]||[]).length)/m.unidades.length);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function home(){
+const tot=M.reduce((s,m)=>s+m.unidades.length,0), dn=M.reduce((s,m)=>s+(S.done[m.id]||[]).length,0);
+const nq=M.reduce((s,m)=>s+m.preguntas.length,0);
+app.innerHTML=`<div class="hero"><div class="wrap grid">
+<div><h1>Estudiá Economía materia por materia</h1>
+<p>16 materias de la malla de la FCE-UNA con temario por unidades, explicaciones, fórmulas, tarjetas y autoevaluación. Tocá una materia resaltada en la malla para empezar.</p>
+<div class="stats"><div><div class="big">${dn}/${tot}</div><span>unidades estudiadas</span></div><div><div class="big">${nq}</div><span>preguntas de práctica</span></div><div><div class="big">16</div><span>materias cargadas</span></div></div></div>
+<div><div class="malla">${MALLA.map((s,i)=>`<div class="sem"><h4>${ORD[i]} semestre</h4>${s.map(n=>{const m=byName[n];return m?`<a class="chip" href="#m-${m.id}">${esc(n)}<span class="bar"><i style="width:${pct(m)}%"></i></span></a>`:`<span class="chip">${esc(n)}</span>`}).join('')}</div>`).join('')}</div>
+<p class="note">En blanco, las materias con contenido. En gris, el resto de la malla (plan 2012).</p></div>
+</div></div>
+<section id="materias"><div class="wrap"><h2>Tus 16 materias</h2>
+<div class="cards">${M.slice().sort((a,b)=>a.sem-b.sem).map(m=>`<a class="card" href="#m-${m.id}"><small>${ORD[m.sem-1]} semestre · ${m.unidades.length} unidades</small><h3>${esc(m.nombre)}</h3><p>${esc(m.resumen)}</p><div class="prog"><i style="width:${pct(m)}%"></i></div></a>`).join('')}</div></div></section>`;
+}
+
+let cur=null,tab='temario',fi=0,fb=false,quiz=null;
+function materia(id){
+const m=M.find(x=>x.id===id);if(!m){home();return}
+if(cur!==id){cur=id;tab='temario';fi=0;fb=false;quiz=null}
+const T=[['temario','Temario'],['formulas','Fórmulas'],['tarjetas','Tarjetas'],['test','Autoevaluación'],['biblio','Bibliografía']];
+app.innerHTML=`<div class="mhead"><div class="wrap"><p class="note" style="color:#9fb3d1"><a href="#inicio">Malla</a> › ${ORD[m.sem-1]} semestre</p><h1>${esc(m.nombre)}</h1><p>${esc(m.resumen)}</p>
+<div class="prog" style="max-width:420px;background:rgba(255,255,255,.2)"><i style="width:${pct(m)}%"></i></div><p class="note" style="color:#9fb3d1">${pct(m)}% de unidades marcadas como estudiadas${S.best[m.id]!=null?` · mejor puntaje: ${S.best[m.id]}%`:''}</p></div></div>
+<div class="wrap"><div class="warn"><strong>Temario inferido.</strong> No es el programa oficial de la cátedra FCE-UNA: está armado a partir de programas estándar y la bibliografía de referencia. ${m.py?'Los datos de Paraguay son de fuentes oficiales consultadas en diciembre de 2026.':''}</div>
+<div class="tabs" role="tablist">${T.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}</div>
+<div id="pane" style="padding:16px 0 30px"></div></div>`;
+pane(m);
+}
+function pane(m){
+const p=document.getElementById('pane');
+if(tab==='temario'){const d=S.done[m.id]||[];
+p.innerHTML=m.unidades.map((u,i)=>`<details class="u"${i===0?' open':''}><summary><span class="n">${i+1}</span>${esc(u.t)}<span class="ck">${d.includes(i)?'✓ estudiada':''}</span></summary><div class="body">
+<ul>${u.temas.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p>${esc(u.x)}</p><div class="tags">${u.k.map(k=>`<span>${esc(k)}</span>`).join('')}</div>
+<button class="btn${d.includes(i)?' done':''}" data-u="${i}">${d.includes(i)?'Estudiada ✓':'Marcar como estudiada'}</button></div></details>`).join('');}
+if(tab==='formulas'){p.innerHTML=m.formulas.map(f=>`<div class="f"><div><strong>${esc(f.n)}</strong>${f.d?`<div class="note">${esc(f.d)}</div>`:''}</div><code>${esc(f.f)}</code></div>`).join('')}
+if(tab==='tarjetas'){const c=m.flash[fi];
+p.innerHTML=`<div class="flip"><button class="fc${fb?' back':''}" id="fc" aria-live="polite"><span class="t">${esc(fb?c[1]:c[0])}</span><span class="note" style="margin-top:10px;${fb?'':'color:#9fb3d1'}">${fb?'Tocá para ver el concepto':'Tocá para ver la definición'}</span></button>
+<div class="row"><button class="btn alt" id="fp">← Anterior</button><span class="note">${fi+1} / ${m.flash.length}</span><button class="btn alt" id="fn">Siguiente →</button></div></div>`}
+if(tab==='test'){if(!quiz)quiz={qs:shuffle(m.preguntas),i:0,ok:0,ans:null};runQuiz(p,quiz,()=>{S.best[m.id]=Math.max(S.best[m.id]||0,Math.round(100*quiz.ok/quiz.qs.length));save()})}
+if(tab==='biblio'){p.innerHTML=`<h3>Bibliografía sugerida</h3><ol class="bib">${m.biblio.map(b=>`<li>${esc(b)}</li>`).join('')}</ol><p class="note">Los manuales listados son los de uso más extendido en cursos de grado de la región. Si tu cátedra usa otro texto, priorizá ese.</p>`}
+}
+function runQuiz(p,z,onEnd){
+if(z.i>=z.qs.length){const sc=Math.round(100*z.ok/z.qs.length);onEnd&&onEnd();
+p.innerHTML=`<div class="qz"><div class="score">${z.ok}/${z.qs.length}</div><p>${sc>=80?'Muy bien, dominás esta parte.':sc>=50?'Vas bien; repasá las unidades donde fallaste.':'Conviene volver al temario antes de repetir.'}</p><button class="btn" id="again">Repetir con otro orden</button></div>`;return}
+const q=z.qs[z.i];
+p.innerHTML=`<div class="qz"><p class="note">Pregunta ${z.i+1} de ${z.qs.length}${q.mat?' · '+esc(q.mat):''}</p><h3 style="font:600 19px/1.4 'Instrument Sans'">${esc(q.q)}</h3>
+${q.o.map((o,j)=>`<button class="opt${z.ans!=null?(j===q.a?' ok':j===z.ans?' no':''):''}" data-o="${j}"${z.ans!=null?' disabled':''}>${esc(o)}</button>`).join('')}
+${z.ans!=null?`<p class="exp"><strong>${z.ans===q.a?'Correcto.':'Incorrecto.'}</strong> ${esc(q.e||'')}</p><button class="btn" id="nx">${z.i+1<z.qs.length?'Siguiente':'Ver resultado'}</button>`:''}</div>`;
+}
+function repaso(){
+if(!quiz||cur!=='__r'){cur='__r';quiz={qs:shuffle(M.flatMap(m=>m.preguntas.map(q=>Object.assign({mat:m.nombre},q)))).slice(0,15),i:0,ok:0,ans:null}}
+app.innerHTML=`<div class="mhead"><div class="wrap"><h1>Repaso mezclado</h1><p>15 preguntas al azar de las 16 materias. Ideal para el repaso general antes de un examen.</p></div></div><div class="wrap"><div id="pane" style="padding:20px 0"></div></div>`;
+runQuiz(document.getElementById('pane'),quiz,null);
+}
+function buscar(t){
+const s=t.trim().toLowerCase();if(s.length<3){route();return}
+const r=[];M.forEach(m=>m.unidades.forEach((u,i)=>{const txt=[u.t,...u.temas,u.x,...u.k].join(' ');if(txt.toLowerCase().includes(s))r.push({m,u,i})}));
+cur=null;
+app.innerHTML=`<div class="wrap" style="padding:28px 18px"><h2>${r.length} resultados para “${esc(t)}”</h2>${r.map(({m,u,i})=>`<a class="card" style="margin-top:12px" href="#m-${m.id}"><small>${esc(m.nombre)} · Unidad ${i+1}</small><h3>${esc(u.t)}</h3><p>${esc(u.x.slice(0,220))}…</p></a>`).join('')}</div>`;
+}
+function route(){
+const h=location.hash.slice(1);
+if(h.startsWith('m-'))materia(h.slice(2));else if(h==='repaso')repaso();else{cur=null;home();if(h==='materias')document.getElementById('materias')?.scrollIntoView()}
+if(!h.startsWith('m-')&&h!=='materias')window.scrollTo(0,0);
+}
+app.addEventListener('click',e=>{
+const m=M.find(x=>x.id===cur);
+const tb=e.target.closest('[data-tab]');if(tb&&m){tab=tb.dataset.tab;materia(m.id);return}
+const u=e.target.closest('[data-u]');if(u&&m){const i=+u.dataset.u,d=S.done[m.id]||[];S.done[m.id]=d.includes(i)?d.filter(x=>x!==i):[...d,i];save();materia(m.id);const det=document.querySelectorAll('details.u')[i];if(det)det.open=true;return}
+if(e.target.closest('#fc')&&m){fb=!fb;pane(m);return}
+if(e.target.closest('#fn')&&m){fi=(fi+1)%m.flash.length;fb=false;pane(m);return}
+if(e.target.closest('#fp')&&m){fi=(fi-1+m.flash.length)%m.flash.length;fb=false;pane(m);return}
+const o=e.target.closest('[data-o]');if(o&&quiz&&quiz.ans==null){quiz.ans=+o.dataset.o;if(quiz.ans===quiz.qs[quiz.i].a)quiz.ok++;cur==='__r'?runQuiz(document.getElementById('pane'),quiz,null):pane(m);return}
+if(e.target.closest('#nx')&&quiz){quiz.i++;quiz.ans=null;cur==='__r'?runQuiz(document.getElementById('pane'),quiz,null):pane(m);return}
+if(e.target.closest('#again')){if(cur==='__r'){quiz=null;repaso()}else if(m){quiz=null;pane(m)}}
+});
+document.addEventListener('keydown',e=>{if(tab==='tarjetas'&&cur&&cur!=='__r'&&!e.target.closest('input')){const m=M.find(x=>x.id===cur);if(!m)return;if(e.key==='ArrowRight'){fi=(fi+1)%m.flash.length;fb=false;pane(m)}if(e.key==='ArrowLeft'){fi=(fi-1+m.flash.length)%m.flash.length;fb=false;pane(m)}}});
+let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>buscar(e.target.value),250)});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
